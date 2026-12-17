@@ -15,5 +15,11 @@ test('decode', (t) => {
     t.end()
   })
 
+  t.test('named export', (t) => {
+    t.equal(decode.decode, decode)
+    t.ok(decode.decode('\\x1234').equals(Buffer.from([0x12, 0x34])))
+    t.end()
+  })
+
   t.end()
 })
