@@ -14,7 +14,8 @@
     "node": ">= 10"
   },
   "scripts": {
-    "test": "standard && tape *.js"
+    "test": "standard && tape *.js",
+    "test:property": "tape property-test.mjs"
   },
   "keywords": [
     "bytea",
@@ -26,6 +27,7 @@
     "obuf": "~1.1.2"
   },
   "devDependencies": {
+    "@hegeldev/hegel": "^0.6.7",
     "concat-stream": "2.0.0",
     "standard": "^17.0.0",
     "stream-to-promise": "^3.0.0",
