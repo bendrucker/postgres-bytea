@@ -24,15 +24,14 @@ function byteaEscapeFormatToBinary (input) {
       if (/[0-7]{3}/.test(input.substr(i + 1, 3))) {
         output += String.fromCharCode(parseInt(input.substr(i + 1, 3), 8))
         i += 4
+      } else if (input[i + 1] === '\\') {
+        output += '\\'
+        i += 2
       } else {
-        let backslashes = 1
-        while (i + backslashes < input.length && input[i + backslashes] === '\\') {
-          backslashes++
-        }
-        for (let k = 0; k < Math.floor(backslashes / 2); ++k) {
-          output += '\\'
-        }
-        i += Math.floor(backslashes / 2) * 2
+        // A backslash with neither an octal escape nor a second backslash after it is malformed.
+        // Treat it as a literal backslash and consume it, instead of leaving i unmoved forever.
+        output += '\\'
+        i += 1
       }
     }
   }

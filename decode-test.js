@@ -21,5 +21,13 @@ test('decode', (t) => {
     t.end()
   })
 
+  t.test('odd run of backslashes does not hang', (t) => {
+    // A backslash with no octal escape and no second backslash after it used to leave the
+    // scan position unmoved forever. It is treated as a literal backslash instead.
+    t.ok(Buffer.from('ab\\cd', 'binary').equals(decode('ab\\cd')))
+    t.ok(Buffer.from('data\\', 'binary').equals(decode('data\\')))
+    t.end()
+  })
+
   t.end()
 })
