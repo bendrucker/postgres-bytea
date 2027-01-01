@@ -10,6 +10,18 @@ test('decode', (t) => {
     t.end()
   })
 
+  t.test('escaped backslash before an octal escape', (t) => {
+    t.ok(decode('\\\\\\047').equals(Buffer.from([0x5c, 0x27])))
+    t.end()
+  })
+
+  t.test('invalid escape sequence', (t) => {
+    t.throws(() => decode('ab\\cd'), /Invalid bytea escape sequence at index 2/)
+    t.throws(() => decode('data\\'), /at index 4/)
+    t.throws(() => decode('\\\\\\x'), /at index 2/)
+    t.end()
+  })
+
   t.test('pg >=9 hex format', (t) => {
     t.ok(decode('\\x1234').equals(Buffer.from([0x12, 0x34])))
     t.end()

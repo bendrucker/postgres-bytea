@@ -27,6 +27,8 @@ bytea.decode('\\000\\100\\200') // <Buffer 00 40 80>
 
 The `decode` function supports both the hex format used in Postgres 9+ and the escape format used in Postgres 8 and earlier. It automatically detects the format from the incoming data.
 
+`decode` expects a string that Postgres produced. It throws if it finds an escape sequence that Postgres would never output.
+
 For backward compatibility, `decode` is also the default export from the package.
 
 ### Decoding (Stream)

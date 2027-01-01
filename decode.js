@@ -29,6 +29,9 @@ function byteaEscapeFormatToBinary (input) {
         while (i + backslashes < input.length && input[i + backslashes] === '\\') {
           backslashes++
         }
+        if (backslashes === 1) {
+          throw new Error('Invalid bytea escape sequence at index ' + i)
+        }
         for (let k = 0; k < Math.floor(backslashes / 2); ++k) {
           output += '\\'
         }
