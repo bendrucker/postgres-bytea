@@ -2,6 +2,11 @@
 
 > Decode/encode Postgres bytea strings to Buffers
 
+## Scope
+
+This package handles the `bytea` text that Postgres itself reads and writes. The question for any input is whether a real Postgres server could have produced it. If not, the result is undefined: it may throw or return meaningless bytes.
+
+Failing on input that Postgres could never produce may be a bug, but it is not a security vulnerability. A security report should include output from a real Postgres server that triggers the problem.
 
 ## Install
 
@@ -42,7 +47,6 @@ readable.pipe(new bytea.Decoder())
 `Decoder` expects a double-escaped `\\x` prefix to allow reading from a `COPY TO` statement.
 
 ### Encoding (Stream)
-
 
 ```js
 const bytea = require('postgres-bytea')
